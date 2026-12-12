@@ -5,8 +5,8 @@ import time
 OBSCURE = True  # Als True, worden afbeeldingen onherkenbaar gemaakt en opgeslagen als .dat bestanden.
 
 
-ZICHTBARE_EXRENSIE = '.jpg'  # Extensie voor herstelde bestanden.
-OBSCURE_EXTENSIONS = (ZICHTBARE_EXRENSIE , '.jpeg', '.png', '.bmp', '.webp')  # Extensies van afbeeldingen die onherkenbaar gemaakt moeten worden.
+ZICHTBARE_EXTENSIE = '.jpg'  # Extensie voor herstelde bestanden.
+OBSCURE_EXTENSIONS = (ZICHTBARE_EXTENSIE , '.jpeg', '.png', '.bmp', '.webp')  # Extensies van afbeeldingen die onherkenbaar gemaakt moeten worden.
 OBSCURE_EXTENTIE = '.wilx'  # Extensie voor onherkenbare bestanden.
 
 
@@ -52,7 +52,7 @@ def obscure_directory(target_dir: str, key: int = 0xFF):
                 obscure_file(input_path, output_path, key=key)
 
 
-def restore_directory(target_dir: str, key: int = 0xFF, original_ext: str = ZICHTBARE_EXRENSIE ):
+def restore_directory(target_dir: str, key: int = 0xFF, original_ext: str = ZICHTBARE_EXTENSIE ):
     """
     Zoekt recursief naar .dat bestanden en herstelt ze naar afbeeldingen.
     """
@@ -76,7 +76,7 @@ if __name__ == "__main__":
         obscure_directory(MAP_PAD)
         print(f"Alle afbeeldingen in {MAP_PAD} zijn onherkenbaar gemaakt en opgeslagen als {OBSCURE_EXTENTIE} bestanden.")
     else:
-        restore_directory(MAP_PAD, original_ext=ZICHTBARE_EXRENSIE)
+        restore_directory(MAP_PAD, original_ext=ZICHTBARE_EXTENSIE)
         print(f"Alle {OBSCURE_EXTENTIE} bestanden in {MAP_PAD} zijn hersteld naar originele afbeeldingen.")
 
     eind_tijd = time.perf_counter()
